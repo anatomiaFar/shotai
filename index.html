@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shot AI | API</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#172921;font:16px system-ui;margin:auto;max-width:540px;padding:24px 18px}header,button{display:flex;align-items:center;gap:12px}header{font-weight:850;font-size:21px;letter-spacing:-1px}i{background:#163c31;color:#c0ff72;padding:6px 12px;border-radius:12px;font-style:normal}h1{font-size:36px;letter-spacing:-1.8px;line-height:1.04}section{margin:24px 0;background:repeating-radial-gradient(circle at 103% 100%,transparent 0 8px,#173f3133 9px 10px),#bafa7b;border-radius:26px;padding:22px}section b{background:#bafa7b;padding:4px}button{border:none;background:white;color:inherit;padding:18px;border-radius:20px;text-align:left;width:100%;margin:12px 0;font:inherit;cursor:pointer}button:active{transform:scale(.98)}small,p{display:block;color:#54685f;line-height:1.55}span{flex:1}em{font: bold 24px system-ui;background:var(--c);padding:10px;width:52px;text-align:center;border-radius:16px}footer{margin-top:24px}#buy{background:#163c31;color:white;justify-content:center}summary{cursor:pointer;font-weight:600}details{padding:16px 0;border-top:1px solid #ccd5ce}
+</style>
+<header><i>↗</i> Shot AI | API</header><main></main>
+<footer><details><summary>Где найти ключ?</summary><p>После оплаты вернись в бот и нажми «Мои ключи». Администратор пришлёт ключ в личный чат. Не публикуй его и не вставляй в клиентский код.</p></details><details><summary>Как поменять модель?</summary><p>До оплаты нажми «Отменить заказ» в боте. После оплаты напиши в поддержку.</p></details></footer>
+<script>
+const tg=window.Telegram?.WebApp, main=document.querySelector('main')
+const models=[['Claude Opus 5','Anthropic','Текст и код','#ffccb4'],['Gemini 2.0 Flash','Google','Быстрые ответы','#cfccff'],['GPT Image 1','OpenAI','Изображения','#bcf4e3']]
+function catalog(){
+main.innerHTML='<section><b>КАТАЛОГ API</b><h1>Выбери модель<br>для проекта</h1><b>Ручная выдача</b></section>'+models.map(([name,brand,desc,color],i)=>'<button onclick="show('+i+')"><em style="--c:'+color+'">'+brand[0]+'</em><span><small>'+brand+'</small><strong>'+name+'</strong><small>'+desc+'</small></span>↗</button>').join('')}
+function show(i){
+let [name,brand,desc]=models[i]
+main.innerHTML='<button onclick="catalog()">← Все модели</button><section><b>'+brand+'</b><h1>'+name+'</h1><b>'+desc+'</b></section><h2>Один ключ</h2><p>Администратор выдаст ключ вручную после подтверждения платной подписки на канал. Стоимость появится в чате до оплаты. Списание каждые 30 дней до отмены. Новый ключ при продлении не выдаётся.</p><button id="buy">Перейти к заказу ↗</button><p id="msg"></p>'
+document.querySelector('#buy').onclick=()=>tg?.initDataUnsafe && tg.platform!=='unknown'?tg.sendData(name):document.querySelector('#msg').textContent='Для заказа открой магазин с клавиатуры бота в Telegram.'}
+catalog();tg?.ready();tg?.expand()
+</script></html>

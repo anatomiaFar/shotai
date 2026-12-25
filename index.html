@@ -1,0 +1,206 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>Shot AI | API</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:620px;background:#f3f5f8;color:#142139;font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:0 16px 140px}button,input,a{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;padding:0;touch-action:manipulation}button:active{opacity:.64}header,.row,.item,nav,.flex{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{padding:18px 0;font-weight:750}header strong{font-size:21px;letter-spacing:-.8px}header i{display:inline-block;background:#174ce4;color:white;font:900 italic 19px Arial;padding:5px 10px;border-radius:10px;margin-right:7px}header button{background:#e2eaff;color:#1341bc;padding:9px 13px;border-radius:22px}aside{font-size:13px;color:#764200;background:#fff0d4;padding:10px 12px;border-radius:10px}h1{font-size:29px;letter-spacing:-1px;line-height:1.15;margin:23px 0 16px}h2{font-size:17px;margin:22px 0 10px}p,small{color:#526179}small{display:block;font-size:13px;margin-top:3px}input,article,section{background:white;border:1px solid #dfe4ec;border-radius:17px;width:100%;overflow:hidden}input{font-size:16px;padding:14px;cursor:text}section{padding:17px;margin:12px 0}article button.item,.item{width:100%;text-align:left;padding:17px 13px}.item+.item{border-top:1px solid #e1e6ee}.item span,.flex span{flex:1;min-width:0}.item b{font-size:16px;letter-spacing:-.35px}.item em{text-align:right;font-style:normal;font-weight:700;white-space:nowrap}.item em small{font-weight:400}.logo{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:12px;font-size:20px;font-weight:bold}nav,footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,620px);background:#fff;border-top:1px solid #d9e0eb;gap:0;padding:9px 10px calc(11px + env(safe-area-inset-bottom))}nav button{flex:1;color:#58657b;font-size:11px;padding:4px 0}nav svg{display:block;margin:auto auto 4px}nav .current,.link,a{color:#144bd8;font-weight:650}footer{padding:14px 16px calc(14px + env(safe-area-inset-bottom))}.chips{display:flex;gap:6px;overflow:auto;scrollbar-width:none;margin:14px 0}.chips button{font-size:14px;padding:10px 13px;white-space:nowrap;background:white;border-radius:12px;border:1px solid #dce2ed;flex:1}.chips .on{background:#172440;color:white;border-color:#172440}.primary{background:#174ce4;color:white;padding:14px;border-radius:13px;font-weight:bold;width:100%;display:block;text-align:center}.primary:disabled{background:#64748b}.chosen{background:#edf3ff;color:#113eae}.ring{border:2px solid #acb7ca;border-radius:50%;width:19px;height:19px}.chosen .ring{border:6px solid #174ce4}.big{font-size:33px;letter-spacing:-1px}.link{padding:12px 0}code,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef2f8;padding:12px;border-radius:10px;margin:12px 0}#toast:not(:empty){position:fixed;bottom:125px;background:#152039;color:white;padding:12px 20px;left:50%;transform:translateX(-50%);border-radius:16px;max-width:95%;width:max-content}a{text-decoration:none}summary{cursor:pointer}#quantity{width:86px;text-align:center;padding:9px}.minor{font-weight:400;font-size:14px;color:#596981}button:focus-visible{outline:2px solid blue;outline-offset:-3px}
+.logo img{width:26px;height:26px;display:block}footer .link{display:block;width:100%;padding:9px 0 0}main{padding-bottom:30px}@media(max-width:355px){.item{gap:7px!important;padding:14px 9px!important}.item b{font-size:14px}.item small{font-size:12px}}</style>
+<header><strong><i>S</i>Shot AI</strong><button id="balance" onclick="go(4)"> </button></header>
+
+<main></main><div id="dock"></div><div id="toast" role="status"></div>
+<script id="data" type="application/json">
+[
+["Claude Opus 5","Anthropic",1,"Флагман Anthropic","Сложный код и длинные задачи без потери нити · 200K",["100K","250K","500K","1M","2M","5M"],[250,500,750,1000,1950,4850]],
+["Claude Sonnet 5","Anthropic",1,"Почти уровень Opus при вдвое меньшей цене","Текст и программирование",["250K","500K","1M","2M","5M","10M"],[300,450,600,1200,2900,5750]],
+["GPT-5.6 Sol","OpenAI",1,"Текущий флагман OpenAI","Текст, изображения и звук · 128K",["100K","250K","500K","1M","2M","5M"],[400,850,1300,1700,3350,8250]],
+["GPT-4.1","OpenAI",1,"Предыдущее поколение, заметно дешевле флагмана","Диалоги и код",["250K","500K","1M","2M","5M","10M"],[250,400,500,1000,2450,4800]],
+["Gemini 2.5 Pro","Google",1,"Миллион токенов контекста","Длинные видео, документы и кодовые базы",["250K","500K","1M","2M","5M","10M"],[250,400,500,1000,2450,4800]],
+["Gemini 2.0 Flash","Google",1,"Самая дешёвая из актуальных","Классификация, разметка и другие поточные задачи · 1M",["10M","20M","50M","100M","200M"],[450,650,1100,2150,4250]],
+["DeepSeek V3","DeepSeek",1,"Код и математика по цене в разы ниже конкурентов","Контекст 128K",["5M","10M","20M","50M","100M","200M"],[750,1200,1850,3050,6000,11800]],
+["Grok 4","xAI",1,"Прямой доступ к ленте X в реальном времени","Мониторинг новостей и трендов",["250K","500K","1M","2M","5M","10M"],[450,700,900,1750,4350,8650]],
+["FLUX 1.1 Pro","black-forest",2,"Быстрый фотореализм, держит текст в кадре","До 2 Мп · PNG и JPG",[25,50,100,250,500,1000],[400,600,950,1550,3050,6000]],
+["GPT Image 1","OpenAI",2,"Рисует с нуля и дорисовывает в выделенной области","Правка по маске · до 1536px",[25,50,100,250,500,1000],[400,600,950,1550,3050,6000]],
+["ElevenLabs v3","elevenlabs",3,"Лучший синтез речи на русском","Синтез речи",[10,30,60,120,300,600],[550,1300,1950,2600,6350,12600]],
+["Veo 3.1","Google",4,"Генерирует ролики с синхронной звуковой дорожкой","1080p · до 60 с",[30,60,120,300,600],[3250,4900,6500,15900,31500]]
+]
+</script>
+<script>
+const marks={"gemini-color": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkdlbWluaTwvdGl0bGU+PHBhdGggZD0iTTIwLjYxNiAxMC44MzVhMTQuMTQ3IDE0LjE0NyAwIDAxLTQuNDUtMy4wMDEgMTQuMTExIDE0LjExMSAwIDAxLTMuNjc4LTYuNDUyLjUwMy41MDMgMCAwMC0uOTc1IDAgMTQuMTM0IDE0LjEzNCAwIDAxLTMuNjc5IDYuNDUyIDE0LjE1NSAxNC4xNTUgMCAwMS00LjQ1IDMuMDAxYy0uNjUuMjgtMS4zMTguNTA1LTIuMDAyLjY3OGEuNTAyLjUwMiAwIDAwMCAuOTc1Yy42ODQuMTcyIDEuMzUuMzk3IDIuMDAyLjY3N2ExNC4xNDcgMTQuMTQ3IDAgMDE0LjQ1IDMuMDAxIDE0LjExMiAxNC4xMTIgMCAwMTMuNjc5IDYuNDUzLjUwMi41MDIgMCAwMC45NzUgMGMuMTcyLS42ODUuMzk3LTEuMzUxLjY3Ny0yLjAwM2ExNC4xNDUgMTQuMTQ1IDAgMDEzLjAwMS00LjQ1IDE0LjExMyAxNC4xMTMgMCAwMTYuNDUzLTMuNjc4LjUwMy41MDMgMCAwMDAtLjk3NSAxMy4yNDUgMTMuMjQ1IDAgMDEtMi4wMDMtLjY3OHoiIGZpbGw9IiMzMTg2RkYiPjwvcGF0aD48cGF0aCBkPSJNMjAuNjE2IDEwLjgzNWExNC4xNDcgMTQuMTQ3IDAgMDEtNC40NS0zLjAwMSAxNC4xMTEgMTQuMTExIDAgMDEtMy42NzgtNi40NTIuNTAzLjUwMyAwIDAwLS45NzUgMCAxNC4xMzQgMTQuMTM0IDAgMDEtMy42NzkgNi40NTIgMTQuMTU1IDE0LjE1NSAwIDAxLTQuNDUgMy4wMDFjLS42NS4yOC0xLjMxOC41MDUtMi4wMDIuNjc4YS41MDIuNTAyIDAgMDAwIC45NzVjLjY4NC4xNzIgMS4zNS4zOTcgMi4wMDIuNjc3YTE0LjE0NyAxNC4xNDcgMCAwMTQuNDUgMy4wMDEgMTQuMTEyIDE0LjExMiAwIDAxMy42NzkgNi40NTMuNTAyLjUwMiAwIDAwLjk3NSAwYy4xNzItLjY4NS4zOTctMS4zNTEuNjc3LTIuMDAzYTE0LjE0NSAxNC4xNDUgMCAwMTMuMDAxLTQuNDUgMTQuMTEzIDE0LjExMyAwIDAxNi40NTMtMy42NzguNTAzLjUwMyAwIDAwMC0uOTc1IDEzLjI0NSAxMy4yNDUgMCAwMS0yLjAwMy0uNjc4eiIgZmlsbD0idXJsKCNsb2JlLWljb25zLWdlbWluaS0wLV9SXzBfKSI+PC9wYXRoPjxwYXRoIGQ9Ik0yMC42MTYgMTAuODM1YTE0LjE0NyAxNC4xNDcgMCAwMS00LjQ1LTMuMDAxIDE0LjExMSAxNC4xMTEgMCAwMS0zLjY3OC02LjQ1Mi41MDMuNTAzIDAgMDAtLjk3NSAwIDE0LjEzNCAxNC4xMzQgMCAwMS0zLjY3OSA2LjQ1MiAxNC4xNTUgMTQuMTU1IDAgMDEtNC40NSAzLjAwMWMtLjY1LjI4LTEuMzE4LjUwNS0yLjAwMi42NzhhLjUwMi41MDIgMCAwMDAgLjk3NWMuNjg0LjE3MiAxLjM1LjM5NyAyLjAwMi42NzdhMTQuMTQ3IDE0LjE0NyAwIDAxNC40NSAzLjAwMSAxNC4xMTIgMTQuMTEyIDAgMDEzLjY3OSA2LjQ1My41MDIuNTAyIDAgMDAuOTc1IDBjLjE3Mi0uNjg1LjM5Ny0xLjM1MS42NzctMi4wMDNhMTQuMTQ1IDE0LjE0NSAwIDAxMy4wMDEtNC40NSAxNC4xMTMgMTQuMTEzIDAgMDE2LjQ1My0zLjY3OC41MDMuNTAzIDAgMDAwLS45NzUgMTMuMjQ1IDEzLjI0NSAwIDAxLTIuMDAzLS42Nzh6IiBmaWxsPSJ1cmwoI2xvYmUtaWNvbnMtZ2VtaW5pLTEtX1JfMF8pIj48L3BhdGg+PHBhdGggZD0iTTIwLjYxNiAxMC44MzVhMTQuMTQ3IDE0LjE0NyAwIDAxLTQuNDUtMy4wMDEgMTQuMTExIDE0LjExMSAwIDAxLTMuNjc4LTYuNDUyLjUwMy41MDMgMCAwMC0uOTc1IDAgMTQuMTM0IDE0LjEzNCAwIDAxLTMuNjc5IDYuNDUyIDE0LjE1NSAxNC4xNTUgMCAwMS00LjQ1IDMuMDAxYy0uNjUuMjgtMS4zMTguNTA1LTIuMDAyLjY3OGEuNTAyLjUwMiAwIDAwMCAuOTc1Yy42ODQuMTcyIDEuMzUuMzk3IDIuMDAyLjY3N2ExNC4xNDcgMTQuMTQ3IDAgMDE0LjQ1IDMuMDAxIDE0LjExMiAxNC4xMTIgMCAwMTMuNjc5IDYuNDUzLjUwMi41MDIgMCAwMC45NzUgMGMuMTcyLS42ODUuMzk3LTEuMzUxLjY3Ny0yLjAwM2ExNC4xNDUgMTQuMTQ1IDAgMDEzLjAwMS00LjQ1IDE0LjExMyAxNC4xMTMgMCAwMTYuNDUzLTMuNjc4LjUwMy41MDMgMCAwMDAtLjk3NSAxMy4yNDUgMTMuMjQ1IDAgMDEtMi4wMDMtLjY3OHoiIGZpbGw9InVybCgjbG9iZS1pY29ucy1nZW1pbmktMi1fUl8wXykiPjwvcGF0aD48ZGVmcz48bGluZWFyR3JhZGllbnQgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGlkPSJsb2JlLWljb25zLWdlbWluaS0wLV9SXzBfIiB4MT0iNyIgeDI9IjExIiB5MT0iMTUuNSIgeTI9IjEyIj48c3RvcCBzdG9wLWNvbG9yPSIjMDhCOTYyIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDhCOTYyIiBzdG9wLW9wYWNpdHk9IjAiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImxvYmUtaWNvbnMtZ2VtaW5pLTEtX1JfMF8iIHgxPSI4IiB4Mj0iMTEuNSIgeTE9IjUuNSIgeTI9IjExIj48c3RvcCBzdG9wLWNvbG9yPSIjRjk0NTQzIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjk0NTQzIiBzdG9wLW9wYWNpdHk9IjAiPjwvc3RvcD48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImxvYmUtaWNvbnMtZ2VtaW5pLTItX1JfMF8iIHgxPSIzLjUiIHgyPSIxNy41IiB5MT0iMTMuNSIgeTI9IjEyIj48c3RvcCBzdG9wLWNvbG9yPSIjRkFCQzEyIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIuNDYiIHN0b3AtY29sb3I9IiNGQUJDMTIiIHN0b3Atb3BhY2l0eT0iMCI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjwvc3ZnPg==", "grok": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5Hcm9rPC90aXRsZT48cGF0aCBkPSJNOS4yNyAxNS4yOWw3Ljk3OC01Ljg5N2MuMzkxLS4yOS45NS0uMTc3IDEuMTM3LjI3Mi45OCAyLjM2OS41NDIgNS4yMTUtMS40MSA3LjE2OS0xLjk1MSAxLjk1NC00LjY2NyAyLjM4Mi03LjE0OSAxLjQwNmwtMi43MTEgMS4yNTdjMy44ODkgMi42NjEgOC42MTEgMi4wMDMgMTEuNTYyLS45NTMgMi4zNDEtMi4zNDQgMy4wNjYtNS41MzkgMi4zODgtOC40MmwuMDA2LjAwN2MtLjk4My00LjIzMi4yNDItNS45MjQgMi43NS05LjM4My4wNi0uMDgyLjEyLS4xNjQuMTc5LS4yNDhsLTMuMzAxIDMuMzA1di0uMDFMOS4yNjcgMTUuMjkyTTcuNjIzIDE2LjcyM2MtMi43OTItMi42Ny0yLjMxLTYuODAxLjA3MS05LjE4NCAxLjc2MS0xLjc2MyA0LjY0Ny0yLjQ4MyA3LjE2Ni0xLjQyNWwyLjcwNS0xLjI1YTcuODA4IDcuODA4IDAgMDAtMS44MjktMUE4Ljk3NSA4Ljk3NSAwIDAwNS45ODQgNS44M2MtMi41MzMgMi41MzYtMy4zMyA2LjQzNi0xLjk2MiA5Ljc2NCAxLjAyMiAyLjQ4Ny0uNjUzIDQuMjQ2LTIuMzQgNi4wMjItLjU5OS42My0xLjE5OSAxLjI1OS0xLjY4MiAxLjkyNWw3LjYyLTYuODE1Ij48L3BhdGg+PC9zdmc+", "openai": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5PcGVuQUk8L3RpdGxlPjxwYXRoIGQ9Ik05LjIwNSA4LjY1OHYtMi4yNmMwLS4xOS4wNzItLjMzMy4yMzgtLjQyOGw0LjU0My0yLjYxNmMuNjE5LS4zNTcgMS4zNTYtLjUyMyAyLjExNy0uNTIzIDIuODU0IDAgNC42NjIgMi4yMTIgNC42NjIgNC41NjYgMCAuMTY3IDAgLjM1Ny0uMDI0LjU0N2wtNC43MS0yLjc1OWEuNzk3Ljc5NyAwIDAwLS44NTYgMGwtNS45NyAzLjQ3M3ptMTAuNjA5IDguOFYxMi4wNmMwLS4zMzMtLjE0My0uNTctLjQyOS0uNzM3bC01Ljk3LTMuNDczIDEuOTUtMS4xMThhLjQzMy40MzMgMCAwMS40NzYgMGw0LjU0MyAyLjYxN2MxLjMwOS43NiAyLjE4OSAyLjM3OCAyLjE4OSAzLjk0OCAwIDEuODA4LTEuMDcgMy40NzMtMi43NiA0LjE2M3pNNy44MDIgMTIuNzAzbC0xLjk1LTEuMTQyYy0uMTY3LS4wOTUtLjIzOS0uMjM4LS4yMzktLjQyOFY1Ljg5OWMwLTIuNTQ1IDEuOTUtNC40NzIgNC41OTEtNC40NzIgMSAwIDEuOTI3LjMzMyAyLjcxMi45MjhMOC4yMyA1LjA2N2MtLjI4NS4xNjYtLjQyOC40MDQtLjQyOC43Mzd2Ni44OTh6TTEyIDE1LjEyOGwtMi43OTUtMS41N3YtMy4zM0wxMiA4LjY1OGwyLjc5NSAxLjU3djMuMzNMMTIgMTUuMTI4em0xLjc5NiA3LjIzYy0xIDAtMS45MjctLjMzMi0yLjcxMi0uOTI3bDQuNjg2LTIuNzEyYy4yODUtLjE2Ni40MjgtLjQwNC40MjgtLjczN3YtNi44OThsMS45NzQgMS4xNDJjLjE2Ny4wOTUuMjM4LjIzOC4yMzguNDI4djUuMjMzYzAgMi41NDUtMS45NzQgNC40NzItNC42MTQgNC40NzJ6bS01LjYzNy01LjMwM2wtNC41NDQtMi42MTdjLTEuMzA4LS43NjEtMi4xODgtMi4zNzgtMi4xODgtMy45NDhBNC40ODIgNC40ODIgMCAwMTQuMjEgNi4zMjd2NS40MjNjMCAuMzMzLjE0My41NzEuNDI4LjczOGw1Ljk0NyAzLjQ0OS0xLjk1IDEuMTE4YS40MzIuNDMyIDAgMDEtLjQ3NiAwem0tLjI2MiAzLjljLTIuNjg4IDAtNC42NjItMi4wMjEtNC42NjItNC41MTkgMC0uMTkuMDI0LS4zOC4wNDctLjU3bDQuNjg2IDIuNzFjLjI4Ni4xNjcuNTcxLjE2Ny44NTYgMGw1Ljk3LTMuNDQ4djIuMjZjMCAuMTktLjA3LjMzMy0uMjM3LjQyOGwtNC41NDMgMi42MTZjLS42MTkuMzU3LTEuMzU2LjUyMy0yLjExNy41MjN6bTUuODk5IDIuODNhNS45NDcgNS45NDcgMCAwMDUuODI3LTQuNzU2QzIyLjI4NyAxOC4zMzkgMjQgMTUuODQgMjQgMTMuMjk2YzAtMS42NjUtLjcxMy0zLjI4Mi0xLjk5OC00LjQ0OC4xMTktLjUuMTktLjk5OS4xOS0xLjQ5OCAwLTMuNDAxLTIuNzU5LTUuOTQ3LTUuOTQ2LTUuOTQ3LS42NDIgMC0xLjI2LjA5NS0xLjg4LjMxQTUuOTYyIDUuOTYyIDAgMDAxMC4yMDUgMGE1Ljk0NyA1Ljk0NyAwIDAwLTUuODI3IDQuNzU3QzEuNzEzIDUuNDQ3IDAgNy45NDUgMCAxMC40OWMwIDEuNjY2LjcxMyAzLjI4MyAxLjk5OCA0LjQ0OC0uMTE5LjUtLjE5IDEtLjE5IDEuNDk5IDAgMy40MDEgMi43NTkgNS45NDYgNS45NDYgNS45NDYuNjQyIDAgMS4yNi0uMDk1IDEuODgtLjMwOWE1Ljk2IDUuOTYgMCAwMDQuMTYyIDEuNzEzeiI+PC9wYXRoPjwvc3ZnPg==", "google-color": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkdvb2dsZTwvdGl0bGU+PHBhdGggZD0iTTIzIDEyLjI0NWMwLS45MDUtLjA3NS0xLjU2NS0uMjM2LTIuMjVoLTEwLjU0djQuMDgzaDYuMTg2Yy0uMTI0IDEuMDE0LS43OTcgMi41NDItMi4yOTQgMy41NjlsLS4wMjEuMTM2IDMuMzMyIDIuNTMuMjMuMDIyQzIxLjc3OSAxOC40MTcgMjMgMTUuNTkzIDIzIDEyLjI0NXoiIGZpbGw9IiM0Mjg1RjQiPjwvcGF0aD48cGF0aCBkPSJNMTIuMjI1IDIzYzMuMDMgMCA1LjU3NC0uOTc4IDcuNDMzLTIuNjY1bC0zLjU0Mi0yLjY4OGMtLjk0OC42NDgtMi4yMiAxLjEtMy44OTEgMS4xYTYuNzQ1IDYuNzQ1IDAgMDEtNi4zODYtNC41NzJsLS4xMzIuMDExLTMuNDY1IDIuNjI4LS4wNDUuMTI0QzQuMDQzIDIwLjUzMSA3LjgzNSAyMyAxMi4yMjUgMjN6IiBmaWxsPSIjMzRBODUzIj48L3BhdGg+PHBhdGggZD0iTTUuODQgMTQuMTc1QTYuNjUgNi42NSAwIDAxNS40NjMgMTJjMC0uNzU4LjEzOC0xLjQ5MS4zNjEtMi4xNzVsLS4wMDYtLjE0Ny0zLjUwOC0yLjY3LS4xMTUuMDU0QTEwLjgzMSAxMC44MzEgMCAwMDEgMTJjMCAxLjc3Mi40MzYgMy40NDcgMS4xOTcgNC45MzhsMy42NDItMi43NjN6IiBmaWxsPSIjRkJCQzA1Ij48L3BhdGg+PHBhdGggZD0iTTEyLjIyNSA1LjI1M2MyLjEwOCAwIDMuNTI5Ljg5MiA0LjM0IDEuNjM4bDMuMTY3LTMuMDMxQzE3Ljc4NyAyLjA4OCAxNS4yNTUgMSAxMi4yMjUgMSA3LjgzNCAxIDQuMDQzIDMuNDY5IDIuMTk3IDcuMDYybDMuNjMgMi43NjNhNi43NyA2Ljc3IDAgMDE2LjM5OC00LjU3MnoiIGZpbGw9IiNFQjQzMzUiPjwvcGF0aD48L3N2Zz4=", "elevenlabs": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5FbGV2ZW5MYWJzPC90aXRsZT48cGF0aCBkPSJNNSAwaDV2MjRINVYwek0xNCAwaDV2MjRoLTVWMHoiPjwvcGF0aD48L3N2Zz4=", "deepseek-color": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkRlZXBTZWVrPC90aXRsZT48cGF0aCBkPSJNMjMuNzQ4IDQuNDgyYy0uMjU0LS4xMjQtLjM2NC4xMTMtLjUxMi4yMzQtLjA1MS4wMzktLjA5NC4wOS0uMTM3LjEzNi0uMzcyLjM5Ny0uODA2LjY1Ny0xLjM3My42MjYtLjgyOS0uMDQ2LTEuNTM3LjIxNC0yLjE2My44NDgtLjEzMy0uNzgyLS41NzUtMS4yNDgtMS4yNDctMS41NDgtLjM1Mi0uMTU2LS43MDgtLjMxMS0uOTU1LS42NS0uMTcyLS4yNDEtLjIxOS0uNTEtLjMwNS0uNzc0LS4wNTUtLjE2LS4xMS0uMzIzLS4yOTMtLjM1LS4yLS4wMzEtLjI3OC4xMzYtLjM1Ni4yNzYtLjMxMy41NzItLjQzNCAxLjIwMi0uNDIyIDEuODQuMDI3IDEuNDM2LjYzMyAyLjU4IDEuODM4IDMuMzkzLjEzNy4wOTMuMTcyLjE4Ny4xMjkuMzIzLS4wODIuMjgtLjE4LjU1Mi0uMjY2LjgzMy0uMDU1LjE3OS0uMTM3LjIxNy0uMzI5LjE0YTUuNTI2IDUuNTI2IDAgMDEtMS43MzYtMS4xOGMtLjg1Ny0uODI4LTEuNjMxLTEuNzQyLTIuNTk3LTIuNDU4YTExLjM2NSAxMS4zNjUgMCAwMC0uNjg5LS40NzFjLS45ODUtLjk1Ny4xMy0xLjc0My4zODgtMS44MzYuMjctLjA5OC4wOTMtLjQzMi0uNzc5LS40MjgtLjg3Mi4wMDQtMS42Ny4yOTUtMi42ODcuNjg0YTMuMDU1IDMuMDU1IDAgMDEtLjQ2NS4xMzcgOS41OTcgOS41OTcgMCAwMC0yLjg4My0uMTAyYy0xLjg4NS4yMS0zLjM5IDEuMTAyLTQuNDk3IDIuNjIzQy4wODIgOC42MDYtLjIzMSAxMC42ODQuMTUyIDEyLjg1Yy40MDMgMi4yODQgMS41NjkgNC4xNzUgMy4zNiA1LjY1MyAxLjg1OCAxLjUzMyAzLjk5NyAyLjI4NCA2LjQzOCAyLjE0IDEuNDgyLS4wODUgMy4xMzMtLjI4NCA0Ljk5NC0xLjg2LjQ3LjIzNC45NjIuMzI3IDEuNzguMzk3LjYzLjA1OSAxLjIzNi0uMDMgMS43MDUtLjEyOC43MzUtLjE1Ni42ODQtLjgzNy40MTktLjk2MS0yLjE1NS0xLjAwNC0xLjY4Mi0uNTk1LTIuMTEzLS45MjYgMS4wOTYtMS4yOTYgMi43NDYtMi42NDIgMy4zOTItNy4wMDMuMDUtLjM0Ny4wMDctLjU2NSAwLS44NDUtLjAwNC0uMTcuMDM1LS4yMzcuMjMtLjI1NmE0LjE3MyA0LjE3MyAwIDAwMS41NDUtLjQ3NWMxLjM5Ni0uNzYzIDEuOTYtMi4wMTUgMi4wOTMtMy41MTcuMDItLjIzLS4wMDQtLjQ2Ny0uMjQ3LS41ODh6TTExLjU4MSAxOGMtMi4wODktMS42NDItMy4xMDItMi4xODMtMy41Mi0yLjE2LS4zOTIuMDI0LS4zMjEuNDcxLS4yMzUuNzYzLjA5LjI4OC4yMDcuNDg2LjM3MS43MzkuMTE0LjE2Ny4xOTIuNDE2LS4xMTMuNjAzLS42NzMuNDE2LTEuODQyLS4xNC0xLjg5Ny0uMTY3LTEuMzYxLS44MDItMi41LTEuODYtMy4zMDEtMy4zMDctLjc3NC0xLjM5My0xLjIyNC0yLjg4Ny0xLjI5OC00LjQ4Mi0uMDItLjM4Ni4wOTMtLjUyMi40NzctLjU5MmE0LjY5NiA0LjY5NiAwIDAxMS41MjktLjAzOWMyLjEzMi4zMTIgMy45NDYgMS4yNjUgNS40NjggMi43NzQuODY4Ljg2IDEuNTI1IDEuODg3IDIuMjAyIDIuODkxLjcyIDEuMDY2IDEuNDk0IDIuMDgyIDIuNDggMi45MTQuMzQ4LjI5Mi42MjUuNTE0Ljg5MS42NzctLjgwMi4wOS0yLjE0LjExLTMuMDU0LS42MTR6bTEtNi40NGEuMzA2LjMwNiAwIDAxLjQxNS0uMjg3LjMwMi4zMDIgMCAwMS4yLjI4OC4zMDYuMzA2IDAgMDEtLjMxLjMwNy4zMDMuMzAzIDAgMDEtLjMwNC0uMzA4em0zLjExIDEuNTk2Yy0uMi4wODEtLjM5OS4xNTEtLjU5LjE2YTEuMjQ1IDEuMjQ1IDAgMDEtLjc5OC0uMjU0Yy0uMjc0LS4yMy0uNDctLjM1OC0uNTUyLS43NThhMS43MyAxLjczIDAgMDEuMDE2LS41ODhjLjA3LS4zMjctLjAwOC0uNTM3LS4yMzktLjcyNy0uMTg3LS4xNTYtLjQyNi0uMTk5LS42ODgtLjE5OWEuNTU5LjU1OSAwIDAxLS4yNTQtLjA3OGMtLjExLS4wNTQtLjItLjE5LS4xMTQtLjM1OC4wMjgtLjA1NC4xNi0uMTg2LjE5Mi0uMjEuMzU2LS4yMDIuNzY3LS4xMzYgMS4xNDYuMDE2LjM1Mi4xNDQuNjE4LjQwOCAxLjAwMS43ODIuMzkxLjQ1MS40NjIuNTc2LjY4NS45MTQuMTc2LjI2NS4zMzYuNTM3LjQ0NS44NDguMDY3LjE5NS0uMDE5LjM1NC0uMjUuNDUyeiIgZmlsbD0iIzRENkJGRSI+PC9wYXRoPjwvc3ZnPg==", "claude-color": "data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjFlbSIgc3R5bGU9ImZsZXg6bm9uZTtsaW5lLWhlaWdodDoxIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIxZW0iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRpdGxlPkNsYXVkZTwvdGl0bGU+PHBhdGggZD0iTTQuNzA5IDE1Ljk1NWw0LjcyLTIuNjQ3LjA4LS4yMy0uMDgtLjEyOEg5LjJsLS43OS0uMDQ4LTIuNjk4LS4wNzMtMi4zMzktLjA5Ny0yLjI2Ni0uMTIyLS41NzEtLjEyMUwwIDExLjc4NGwuMDU1LS4zNTIuNDgtLjMyMS42ODYuMDYgMS41Mi4xMDMgMi4yNzguMTU4IDEuNjUyLjA5NyAyLjQ0OS4yNTVoLjM4OWwuMDU1LS4xNTctLjEzNC0uMDk4LS4xMDMtLjA5Ny0yLjM1OC0xLjU5Ni0yLjU1Mi0xLjY4OC0xLjMzNi0uOTcyLS43MjQtLjQ5MS0uMzY0LS40NjItLjE1OC0xLjAwOC42NTYtLjcyMi44ODEuMDYuMjI1LjA2MS44OTMuNjg2IDEuOTA4IDEuNDc2IDIuNDkxIDEuODMzLjM2NS4zMDQuMTQ1LS4xMDMuMDE5LS4wNzMtLjE2NC0uMjc0LTEuMzU1LTIuNDQ2LTEuNDQ2LTIuNDktLjY0NC0xLjAzMi0uMTctLjYxOWEyLjk3IDIuOTcgMCAwMS0uMTA0LS43MjlMNi4yODMuMTM0IDYuNjk2IDBsLjk5Ni4xMzQuNDIuMzY0LjYyIDEuNDE0IDEuMDAyIDIuMjI5IDEuNTU1IDMuMDMuNDU2Ljg5OC4yNDMuODMyLjA5MS4yNTVoLjE1OFY5LjAxbC4xMjgtMS43MDYuMjM3LTIuMDk1LjIzLTIuNjk1LjA4LS43Ni4zNzYtLjkxLjc0Ny0uNDkyLjU4NC4yOC40OC42ODUtLjA2Ny40NDQtLjI4NiAxLjg1MS0uNTU5IDIuOTAzLS4zNjQgMS45NDJoLjIxMmwuMjQzLS4yNDIuOTg1LTEuMzA2IDEuNjUyLTIuMDY0LjczLS44Mi44NS0uOTA0LjU0Ny0uNDMxaDEuMDMzbC43NiAxLjEyOS0uMzQgMS4xNjYtMS4wNjQgMS4zNDctLjg4MSAxLjE0Mi0xLjI2NCAxLjctLjc5IDEuMzYuMDczLjExLjE4OC0uMDIgMi44NTYtLjYwNiAxLjU0My0uMjggMS44NDEtLjMxNS44MzMuMzg4LjA5MS4zOTUtLjMyOC44MDctMS45NjkuNDg2LTIuMzA5LjQ2Mi0zLjQzOS44MTMtLjA0Mi4wMy4wNDkuMDYxIDEuNTQ5LjE0Ni42NjIuMDM2aDEuNjIybDMuMDIuMjI1Ljc5LjUyMi40NzQuNjM4LS4wNzkuNDg1LTEuMjE1LjYyLTEuNjQtLjM4OS0zLjgyOS0uOTEtMS4zMTItLjMyOWgtLjE4MnYuMTFsMS4wOTMgMS4wNjggMi4wMDYgMS44MSAyLjUwOSAyLjMzLjEyNy41NzgtLjMyMi40NTUtLjM0LS4wNDktMi4yMDUtMS42NTctLjg1MS0uNzQ3LTEuOTI2LTEuNjJoLS4xMjh2LjE3bC40NDQuNjQ5IDIuMzQ1IDMuNTIxLjEyMiAxLjA4LS4xNy4zNTMtLjYwOC4yMTMtLjY2OC0uMTIyLTEuMzc0LTEuOTI1LTEuNDE1LTIuMTY3LTEuMTQzLTEuOTQzLS4xNC4wOC0uNjc0IDcuMjU0LS4zMTYuMzctLjcyOS4yOC0uNjA3LS40NjEtLjMyMi0uNzQ3LjMyMi0xLjQ3Ni4zODktMS45MjQuMzE1LTEuNTMuMjg2LTEuOS4xNy0uNjMyLS4wMTItLjA0Mi0uMTQuMDE4LTEuNDM0IDEuOTY3LTIuMTggMi45NDUtMS43MjYgMS44NDUtLjQxNC4xNjQtLjcxNy0uMzcuMDY3LS42NjIuNDAxLS41ODkgMi4zODgtMy4wMzYgMS40NC0xLjg4Mi45My0xLjA4Ni0uMDA2LS4xNThoLS4wNTVMNC4xMzIgMTguNTZsLTEuMTMuMTQ2LS40ODctLjQ1Ni4wNjEtLjc0Ni4yMzEtLjI0MyAxLjkwOC0xLjMxMi0uMDA2LjAwNnoiIGZpbGw9IiNEOTc3NTciIGZpbGwtcnVsZT0ibm9uemVybyI+PC9wYXRoPjwvc3ZnPg==", "flux": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5GbHV4PC90aXRsZT48cGF0aCBkPSJNMCAyMC42ODNMMTIuMDEgMi41IDI0IDIwLjY4M2gtMi4yMzNMMTIuMDA5IDUuODc4IDMuNDcxIDE4LjgwNmgxMi4xMjJsMS4yMzkgMS44NzdIMHoiPjwvcGF0aD48cGF0aCBkPSJNOC4wNjkgMTYuNzI0bDIuMDczLTMuMTE1IDIuMDc0IDMuMTE1SDguMDY5ek0xOC4yNCAyMC42ODNsLTUuNjY4LTguNzA3aDIuMTc3bDUuNjg2IDguNzA3aC0yLjE5NnpNMTkuNzQgMTEuNjc2bDIuMTMtMy4xOSAyLjEzIDMuMTloLTQuMjZ6Ij48L3BhdGg+PC9zdmc+"};
+const $=s=>document.querySelector(s),M=JSON.parse($('#data').textContent),tg=window.Telegram?.WebApp,main=$('main'),dock=$('#dock'),money=x=>'$'+(x/100).toFixed(2),cats=['Все','Текст','Изображения','Аудио','Видео'],units=['','токенов','картинок','мин речи','сек видео'],names=['Модели','Ключи','Партнёрам','API','Профиль'],paths=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M14 13a6 6 0 1 0-3-3L3 18v3h4v-3h3z','M15 21v-2a6 6 0 0 0-12 0v2 M9 3a4 4 0 1 0 .01 0 M17 4v8m-4-4h8','M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18','M12 3a4 4 0 1 0 .01 0M3 21a9 8 0 0 1 18 0']
+const button=(s,f,c='link')=>'<button class="'+c+'" onclick="'+f+'">'+s+'</button>',chips=(a,x,f)=>'<div class="chips">'+a.map((s,i)=>button(s,f+'('+i+')',i===x?'on':'')).join('')+'</div>',row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>',logo=i=>'<div class="logo" style="background:'+['#ffdfce','#ffdfce','#cff3e9','#cff3e9','#e2e8ff','#e2e8ff','#d6eafa','#eaeaf0','#fbe6ae','#cff3e9','#eddafc','#e2e8ff'][i]+'">'+'<img alt="" src="'+marks[['claude-color','claude-color','openai','openai','gemini-color','gemini-color','deepseek-color','grok','flux','openai','elevenlabs','google-color'][i]]+'"></div>'
+let cat=0,q='',idx=0,k=0,n=1,back,tm,pos=0
+let account={},busy=false,seq=0
+let cryptoTimer,cryptoView=null,quoteNonce=null
+function requestBot(x){tg.openTelegramLink('https://t.me/ShotAI_robot?start=shop_'+x)}
+async function call(op,extra={}){
+ if(!tg?.initData)throw Error('Открой магазин кнопкой под новым сообщением /start.')
+ const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,init:tg.initData,...extra})})
+ if(!r.headers.get('Content-Type')?.includes('application/json'))throw Error('Магазин не подключён к серверу.')
+ const d=await r.json();if(d.error)throw Error(d.error);return d
+}
+function paint(){
+ const val=account.balance==null?'—':money(account.balance)
+ $('#balance').textContent='Баланс '+val
+ if($('#sum'))$('#sum').textContent=val
+}
+async function refresh(bill=''){
+ const id=++seq
+ try{const d=await call('balance',{bill});if(id===seq){account=d;paint()}return d.paid}
+ catch(e){msg(e.message);return false}
+}
+function msg(s){clearTimeout(tm);$('#toast').textContent=s;tm=setTimeout(()=>$('#toast').textContent='',2500)}
+function start(fn){clearTimeout(cryptoTimer);cryptoView=null;back=fn;scrollTo(0,0);paint();if(fn)tg?.BackButton?.show();else tg?.BackButton?.hide()}
+function go(t=0){start(null);dock.innerHTML='<nav>'+names.map((s,i)=>button('<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'+s,'go('+i+')',t===i?'current':'')).join('')+'</nav>'
+if(t===0){main.innerHTML='<h1>Каталог моделей</h1><input type="search" id="search" placeholder="Поиск по названию или провайдеру" oninput="q=this.value;list()">'+chips(cats,cat,'filterCat')+'<div id="list"></div>';$('#search').value=q;list()}
+if(t===1)main.innerHTML='<h1>Мои ключи</h1><section><b>Ключи и заказы</b><p>Бот пришлёт список покупок в личный чат. Выбери оплаченный заказ, чтобы получить ключ целиком и скопировать его.</p>'+button('Получить заказы в Telegram','requestBot(1)','primary')+'</section>'+button('Помощь с заказом','requestBot(5)')
+if(t===2)main.innerHTML='<h1>Партнёрам</h1><section><b>Приглашения и статистика</b><p>Получай 5% от подтверждённых пополнений приглашённых пользователей.</p>'+button('Получить ссылку и статистику','requestBot(2)','primary')+'</section>'
+if(t===3)docs()
+if(t===4){main.innerHTML='<h1>Баланс</h1><section><strong id="sum" class="big">—</strong><div style="height:18px"></div>'+button('Пополнить баланс','wallet()','primary')+'</section>'+button('История криптопополнений','history()');paint();refresh()}}
+function chat(){return button('Поддержка','requestBot(5)')}
+function filterCat(i){cat=i;go()}
+function list(){$('#list').innerHTML=cats.map((s,c)=>{let a=M.map(([name,p,j,d,info,v,prices],i)=>c===j&&(!cat||cat===c)&&(name+' '+p).toLowerCase().includes(q.trim().toLowerCase())?button(logo(i)+'<span><b>'+name+'</b><small>'+p+' · '+v.length+' пак.</small></span><em><small>от</small>'+money(prices[0])+'</em>','openModel('+i+')','item'):'').filter(Boolean);return a.length?'<h2>'+row(s,'<span class="minor">'+a.length+'</span>')+'</h2><article>'+a.join('')+'</article>':''}).join('')||'<section>Модели не найдены. Проверь категорию и запрос.</section>'}
+function openModel(i){pos=scrollY;idx=i;k=0;n=1;detail()}
+function home(){go();scrollTo(0,pos)}
+function detail(){start(home);let [name,p,c,d,info,v,a]=M[idx];main.innerHTML=button('← Каталог','home()')+'<div class="flex">'+logo(idx)+'<span><b>'+p+'</b><small>'+cats[c]+'</small></span></div><h1>'+name+'</h1><p>'+info+'</p><h2>Выбери пакет</h2><article>'+v.map((x,j)=>button('<div class="ring"></div><span>'+x+' '+units[c]+'</span><b>'+money(a[j])+'</b>','pick('+j+')','item pack')).join('')+'</article><section>'+row('Количество','<input id="quantity" type="number" min="1" max="100" value="'+n+'" oninput="total()">')+chips([1,2,5,10],-1,'qty')+'<small>21–50 шт. −10% · от 51 шт. −20%</small></section>';pick(k)}
+function qty(j){$('#quantity').value=[1,2,5,10][j];total()}
+function pick(j){k=j;document.querySelectorAll('.pack').forEach((el,i)=>el.classList.toggle('chosen',i===j));total()}
+function price(){return Math.round(M[idx][6][k]*n*(n>50?80:n>20?90:100)/100)}
+let nonce,fromOrder=false
+function total(){
+ n=Number($('#quantity').value);nonce=crypto.randomUUID()
+ const auto=idx===0&&k===0
+ dock.innerHTML='<footer>'+(!Number.isInteger(n)||n<1||n>100?'Укажи от 1 до 100 ключей':'<small style="margin-bottom:8px">'+(auto?'Автовыдача в чате после оплаты':'Выдача администратором в чате')+'</small>'+button('Купить за '+money(price()),'buy()','primary'))+'</footer>'
+}
+async function buy(){
+ if(busy||!confirm('Списать '+money(price())+' за '+M[idx][0]+' · '+M[idx][5][k]+' × '+n+'?'))return
+ busy=true
+ try{
+ const d=await call('buy',{i:idx,k,n,nonce,cost:price()})
+ seq++;account.balance=d.balance;paint()
+ if(d.short)return wallet(d.short,true)
+ go(1);msg('Заказ '+d.order+' оплачен. Выдача в чате.')
+ }catch(e){msg(e.message)}finally{busy=false}
+}
+const sums=[250,500,750,1000]
+function wallet(a=250,resume=false){
+ fromOrder=resume;quoteNonce=null;start(resume?detail:()=>go(4));dock.innerHTML=''
+ main.innerHTML=button('← Назад','back()')+'<h1>Пополнить баланс</h1><section><label for="amount">'+(resume?'Не хватает для покупки, $':'Сумма, $')+'</label><input id="amount" style="margin-top:8px;font-size:24px" inputmode="decimal" value="'+(a/100).toFixed(2)+'" oninput="clearMethod()">'+chips(sums.map(x=>money(x)),sums.indexOf(a),'amountSet')+button('Пополнить','method()','primary')+'</section><div id="method"></div>'
+}
+function clearMethod(){quoteNonce=null;$('#method').innerHTML='';document.querySelectorAll('.chips button').forEach(x=>x.classList.remove('on'))}
+function amountSet(i){clearMethod();$('#amount').value=(sums[i]/100).toFixed(2);document.querySelectorAll('.chips button')[i].classList.add('on')}
+async function method(){
+ const raw=$('#amount').value.trim().replace(',','.'),a=Math.round(Number(raw)*100)
+ if(!/^\d{1,4}(\.\d{1,2})?$/.test(raw)||a<1||a>100000)return msg('Введи сумму от $0.01 до $1000.')
+ const field=$('#method');field.innerHTML='<section>Загрузка способов оплаты…</section>'
+ await refresh()
+ if(!field.isConnected||$('#amount').value.trim().replace(',','.')!==raw)return
+ const methods=account.methods||[], stars=Math.ceil(a*account.rate/100), labels={ton:'TON · сеть TON',trc20:'USDT · сеть TRON (TRC-20)'}
+ let choices=''
+ for(const m of ['ton','trc20'])if(methods.includes(m))choices+=button(labels[m],"cryptoInvoice('"+m+"',"+a+")",'primary')+'<div style="height:8px"></div>'
+ if(methods.includes('stars')&&stars>=1&&stars<=10000)choices+=button('Telegram Stars · '+stars+' ★','invoice('+a+','+stars+')','primary')
+ field.innerHTML='<section><b>Способ оплаты</b><p>Пополнение на '+money(a)+'</p>'+(choices||'<p>Нет доступных способов для этой суммы.</p>')+'</section>'
+ field.scrollIntoView({block:'nearest'})
+}
+const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const cryptoLabel=m=>m==='ton'?'TON':'USDT (TRC-20)'
+async function cryptoInvoice(method,amount){
+ if(busy)return;busy=true
+ const key=method+':'+amount
+ if(!quoteNonce||quoteNonce.key!==key)quoteNonce={key,value:crypto.randomUUID()}
+ try{
+  const d=await call('crypto_invoice',{method,amount,nonce:quoteNonce.value})
+  showCrypto(d)
+ }catch(e){msg(e.message)}finally{busy=false}
+}
+function showCrypto(d){
+ const resume=fromOrder
+ start(resume?detail:()=>go(4));dock.innerHTML=''
+ cryptoView=d
+ const label=cryptoLabel(d.method)
+ const payable=d.status==='pending'&&Date.now()<d.expires*1000
+ main.innerHTML=button('← Назад','back()')+'<h1>Оплата '+label+'</h1><section>'+row('Зачисление',money(d.amount))+'<p id="quoteStatus">'+(d.status==='paid'?'Оплата подтверждена':payable?'Ожидаем перевод':'Срок счёта истёк')+'</p>'+
+ '<small>Сумма перевода</small><code id="cryptoAmount">'+safe(d.crypto_amount)+'</code>'+button('Скопировать сумму',"copyValue('cryptoAmount')",'link')+
+ '<small>Адрес получателя</small><code id="cryptoAddress">'+safe(d.address)+'</code>'+button('Скопировать адрес',"copyValue('cryptoAddress')",'link')+
+ (d.memo?'<small>Комментарий старого счёта</small><code id="cryptoMemo">'+safe(d.memo)+'</code>'+button('Скопировать комментарий',"copyValue('cryptoMemo')",'link'):'')+
+ '<small>Действует до '+safe(new Date(d.expires*1000).toLocaleString())+'</small><small>Счёт: '+safe(d.bill)+'</small></section>'+
+ (payable?'<section><b>Как оплатить</b><p>Переведи точную сумму на указанный адрес строго по сети '+(d.method==='ton'?'TON (нативная монета).'+(d.memo?' Для старого счёта используй указанный комментарий.':''):'TRON, токен USDT TRC-20.')+' Не округляй сумму и не вычитай из неё комиссию.'+'</p><p>После подтверждения сетью баланс начислится автоматически. Неверные, повторные или просроченные переводы требуют обращения в поддержку.</p></section>':'<section>Не отправляй средства по завершённому или просроченному счёту.</section>')+
+ button('Проверить оплату','checkCrypto(true)','primary')+button('История счетов','history()')+chat()
+ if(d.status!=='paid')checkCrypto(false)
+}
+async function copyValue(id){
+ const el=document.getElementById(id)
+ try{await navigator.clipboard.writeText(el.textContent);msg('Скопировано')}
+ catch{const sel=window.getSelection(),r=document.createRange();r.selectNodeContents(el);sel.removeAllRanges();sel.addRange(r);msg('Скопируй выделенный текст')}
+}
+async function checkCrypto(manual=false){
+ clearTimeout(cryptoTimer)
+ const d=cryptoView
+ if(!d)return
+ const paid=await refresh(d.bill)
+ if(cryptoView!==d)return
+ if(paid){d.status='paid';showCrypto(d);msg('Зачислено '+money(d.amount));return}
+ if(Date.now()>d.expires*1000){$('#quoteStatus').textContent='Срок действия истёк. Если перевод уже сделан, не плати повторно.';if(manual)msg('Подтверждение пока не получено')}
+ else{if(manual)msg('Пока нет подтверждения. Проверка автоматическая.');cryptoTimer=setTimeout(()=>checkCrypto(false),10000)}
+}
+async function history(){
+ start(()=>go(4));dock.innerHTML='';main.innerHTML=button('← Баланс','go(4)')+'<h1>Криптопополнения</h1><section id="historyRows">Загрузка…</section>'
+ const el=$('#historyRows')
+ try{
+  const d=await call('crypto_history')
+  if(!el.isConnected)return
+  el.innerHTML=''
+  if(!d.bills.length){el.textContent='Счетов пока нет.';return}
+  for(const bill of d.bills){
+   const b=document.createElement('button');b.className='item'
+   b.innerHTML='<span><b>'+cryptoLabel(bill.method)+' · '+money(bill.amount)+'</b><small>'+safe(new Date(bill.expires*1000).toLocaleString())+'</small></span><em>'+({paid:'Зачислено',pending:'Ожидание',expired:'Истёк'}[bill.status]||'—')+'</em>'
+   b.onclick=()=>{fromOrder=false;showCrypto(bill)};el.appendChild(b)
+  }
+ }catch(e){if(el.isConnected)el.textContent=e.message}
+}
+async function invoice(amount,stars){
+ if(busy)return;busy=true
+ try{
+ const d=await call('invoice',{amount,stars})
+ tg.openInvoice(d.url,async status=>{
+ try{
+ if(status==='cancelled'||status==='failed')return msg('Платёж не завершён.')
+ msg('Проверяем платёж…')
+ for(let j=0;j<12;j++){
+ if(await refresh(d.bill)){if(fromOrder)detail();else go(4);msg('Зачислено '+money(amount));return}
+ await new Promise(resolve=>setTimeout(resolve,1500))
+ }
+ msg('Ждём подтверждения. Не оплачивай повторно. Проверь чат.')
+ }finally{busy=false}
+ })
+ }catch(e){busy=false;msg(e.message)}
+}
+let pr=0,lang=0;const btn=button,notice=msg
+const providers=['Anthropic','OpenAI','Google','DeepSeek','xAI','black-forest','elevenlabs']
+function provider(i){pr=i;docs()}function language(i){lang=i;docs()}
+function docs(){let header=['x-api-key','Authorization','x-goog-api-key','Authorization','Authorization','x-key','xi-api-key'][pr],prefix=header==='Authorization'?'Bearer ':''
+main.innerHTML='<h1>Подключение</h1><p>Шаблон заголовка авторизации. Задай API_URL и API_KEY на сервере. Метод, тело и версию API выбери по документации провайдера.</p>'+chips(providers,pr,'provider')+chips(['curl','Python','Node'],lang,'language')+'<article><pre id="sample"></pre>'+btn('Скопировать','copyCode()')+'</article><h2>Лимиты</h2><p>Запросов в минуту и контекст — уточни для своего тарифа.</p><h2>Если что-то не так</h2><p>401 или invalid key — проверь ключ целиком, без пробелов.<br>Кончился лимит — выбери новый пакет.<br>Ключ перестал отвечать — обратись в поддержку.</p>'+chat();document.querySelector('#sample').textContent=['curl "$API_URL" -H "'+header+': '+prefix+'$API_KEY"','import os\nheaders = {"'+header+'": "'+prefix+'" + os.environ["API_KEY"]}','const headers = {"'+header+'": "'+prefix+'" + process.env.API_KEY}'][lang]}
+async function copyCode(){try{await navigator.clipboard.writeText(document.querySelector('#sample').textContent);notice('Скопировано')}catch{notice('Выдели текст примера вручную')}}
+tg?.ready();tg?.expand();tg?.BackButton?.onClick(()=>back?.());go();refresh();document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(cryptoView)checkCrypto(false);else refresh()}})
+</script></html>
+
+<!-- Lobe Icons https://github.com/lobehub/lobe-icons
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
